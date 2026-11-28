@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orchestre invisible</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>🎹🥁🎸 Orchestre invisible</h1>
+  <p class="sub">Une webcam, tes mains, une table : tape dans le vide, ça joue.</p>
+
+  <div class="row">
+    <select id="inst">
+      <option value="piano">🎹 Piano</option>
+      <option value="drums">🥁 Batterie</option>
+      <option value="guitar">🎸 Guitare</option>
+    </select>
+    <button id="start" class="primary">Démarrer la caméra</button>
+    <button id="calib" disabled>Calibrer (2 étapes)</button>
+    <select id="mode">
+      <option value="calib">Appui calibré (recommandé)</option>
+      <option value="tap">Vitesse (sans calibration)</option>
+    </select>
+    <select id="map">
+      <option value="pos">Notes selon la position</option>
+      <option value="fixed">Doigts fixes (Do → Sol)</option>
+    </select>
+  </div>
+
+  <div class="stage">
+    <canvas id="cv" width="640" height="480"></canvas>
+    <video id="vid" playsinline muted></video>
+    <div id="status">Prêt. Clique sur « Démarrer la caméra ».</div>
+    <div id="big"></div>
+    <div id="guide"></div>
+  </div>
+
+  <div class="panel">
+    <div class="card">
+      <h2>Détection</h2>
+      <label>Seuil d'appui <input id="pthr" type="range" min="30" max="90" value="55"></label>
+      <label>Sensibilité (vitesse) <input id="sens" type="range" min="0.5" max="4" step="0.1" value="1.6"></label>
+      <label>Filtre doigts parasites <input id="anti" type="checkbox" checked></label>
+      <label>Pédale (son tenu) <input id="pedal" type="checkbox"></label>
+      <label>Touches noires <input id="black" type="checkbox"></label>
+      <label>Octave de départ
+        <select id="oct"><option value="48">Do 3</option><option value="60" selected>Do 4</option><option value="72">Do 5</option></select>
+      </label>
+      <label>Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+    </div>
+    <div class="card">
+      <h2>Position du clavier</h2>
+      <label>Gauche <input id="kx" type="range" min="0" max="70" value="6"></label>
+      <label>Largeur <input id="kw" type="range" min="30" max="100" value="88"></label>
+      <label>Hauteur (haut) <input id="ky" type="range" min="0" max="90" value="52"></label>
+      <label>Épaisseur <input id="kh" type="range" min="5" max="60" value="32"></label>
+    </div>
+    <div class="card">
+      <h2>Mode d'emploi</h2>
+      <p class="tip"><b>1.</b> Webcam face à toi, un peu au-dessus des mains. Mains entières visibles, bonne lumière.</p>
+      <p class="tip"><b>2.</b> « Calibrer » : pose les doigts (table ou en l'air), puis lève-les. Chaque doigt reçoit son propre réglage.</p>
+      <p class="tip"><b>3.</b> Garde les doigts levés, baisse-en un pour jouer. Jauges en haut à droite : appui de chaque doigt, trait blanc = seuil.</p>
+      <p class="tip">Un doigt ne joue pas : baisse le seuil. Notes en trop : monte-le. Clic souris sur les touches = test du son.</p>
+    </div>
+    <div class="card">
+      <h2>Ce que ça t'apprend</h2>
+      <div id="learnTxt" class="tip"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+<script src="js/core.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/keyboard.js"></script>
+<script src="js/detection.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
